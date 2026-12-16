@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical Approach · PillNet</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="wrap"><span class="brand">💊 PillNet</span>
+<a href="index.html" class="">Problem</a>
+<a href="approach.html" class="active">Technical Approach</a>
+<a href="results.html" class="">Results &amp; Takeaways</a></div></nav>
+<header class="hero"><div class="wrap"><h1>Technical Approach</h1><p>AlexNet, implemented in PyTorch and trained on Google Colab (T4 GPU).</p></div></header>
+<main class="wrap">
+<h2>Pipeline</h2>
+<div class="card"><ol>
+<li><b>Load</b> the dataset with <code>kagglehub</code>; keep a balanced subset per class.</li>
+<li><b>Split</b> stratified 70 / 15 / 15 (train / validation / test).</li>
+<li><b>Preprocess:</b> resize to 240×240, crop to AlexNet's 224×224 input, normalize with ImageNet mean/std.</li>
+<li><b>Augment</b> (train only): horizontal flips, ±15° rotation, color jitter, random crops.</li>
+<li><b>Train</b> AlexNet with cross-entropy loss, Adam optimizer and cosine learning-rate decay; keep the best validation checkpoint.</li>
+<li><b>Evaluate</b> on the held-out test set: accuracy, per-class precision/recall/F1, confusion matrix.</li></ol></div>
+<figure><img src="figures/augmentation_examples.png" alt="Augmentation"><figcaption>Training-time augmentation applied to one image.</figcaption></figure>
+<h2>AlexNet architecture</h2>
+<table><tr><th>Layer</th><th>Configuration</th><th>Output</th></tr>
+<tr><td>Conv1 + ReLU → MaxPool</td><td>64 × 11×11, stride 4 · pool 3×3/2</td><td>64×27×27</td></tr>
+<tr><td>Conv2 + ReLU → MaxPool</td><td>192 × 5×5 · pool 3×3/2</td><td>192×13×13</td></tr>
+<tr><td>Conv3 + ReLU</td><td>384 × 3×3</td><td>384×13×13</td></tr>
+<tr><td>Conv4 + ReLU</td><td>256 × 3×3</td><td>256×13×13</td></tr>
+<tr><td>Conv5 + ReLU → MaxPool</td><td>256 × 3×3 · pool 3×3/2</td><td>256×6×6</td></tr>
+<tr><td>FC6 (Dropout 0.5) + ReLU</td><td>9216 → 4096</td><td>4096</td></tr>
+<tr><td>FC7 (Dropout 0.5) + ReLU</td><td>4096 → 4096</td><td>4096</td></tr>
+<tr><td>FC8 → Softmax</td><td>4096 → 10 drug classes</td><td>10</td></tr></table>
+<p class="muted">About 57M parameters. AlexNet's key ideas: ReLU activations, overlapping max-pooling, dropout and data augmentation. Only the final layer was changed (1000 ImageNet classes → 10 drugs).</p>
+<h2>Training setup</h2>
+<div class="card"><table><tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Loss</td><td>Cross-entropy</td></tr><tr><td>Optimizer</td><td>Adam, lr 1e-4, weight decay 5e-4</td></tr>
+<tr><td>Schedule</td><td>Cosine annealing</td></tr><tr><td>Batch size / epochs</td><td>64 / 10</td></tr>
+<tr><td>Hardware</td><td>Google Colab, NVIDIA T4</td></tr></table></div>
+<h2>Experiments</h2>
+<table><tr><th>Exp</th><th>Change vs. baseline</th><th>Question</th></tr>
+<tr><td>A</td><td>Baseline: from scratch, augmentation, lr 1e-4</td><td>Can AlexNet learn pills from scratch?</td></tr>
+<tr><td>B</td><td>No augmentation</td><td>Does augmentation reduce overfitting?</td></tr>
+<tr><td>C</td><td>Learning rate 1e-3</td><td>How sensitive is training to the learning rate?</td></tr>
+<tr><td>D</td><td>ImageNet-pretrained weights (transfer learning)</td><td>Does prior visual knowledge help?</td></tr></table>
+</main>
+<footer>PillNet · [Your Name] · [Course Name], Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>

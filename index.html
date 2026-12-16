@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problem & Motivation · PillNet</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="wrap"><span class="brand">💊 PillNet</span>
+<a href="index.html" class="active">Problem</a>
+<a href="approach.html" class="">Technical Approach</a>
+<a href="results.html" class="">Results &amp; Takeaways</a></div></nav>
+<header class="hero"><div class="wrap"><h1>Recognizing Medications from Images with AlexNet</h1>
+<p>A deep-learning second check against pill mix-ups at the pharmacy counter and at home.</p></div></header>
+<main class="wrap">
+<h2>The problem</h2>
+<div class="card"><p><b>Medication errors</b> — dispensing or taking the wrong drug — are one of the most common causes of preventable patient harm. Many tablets and capsules look nearly identical, pharmacists verify hundreds of prescriptions a day, and patients (especially older adults managing several medications) often sort pills from unlabeled organizers.</p>
+<p>Visual verification is repetitive and tiring: exactly the kind of task where a computer-vision model can serve as a fast, consistent second pair of eyes.</p></div>
+<h2>Why it matters</h2>
+<div class="grid">
+<div class="stat"><b>Safety</b><span>Catch look-alike drug mix-ups before they reach the patient</span></div>
+<div class="stat"><b>Efficiency</b><span>Speed up verification in high-volume pharmacies</span></div>
+<div class="stat"><b>Access</b><span>Help patients and caregivers identify pills with a phone camera</span></div></div>
+<h2>Research question</h2>
+<div class="card"><p>Can a classic convolutional neural network, <b>AlexNet</b>, learn to distinguish 10 common drugs and supplements from images — and how do training choices (augmentation, learning rate, transfer learning) affect its accuracy?</p></div>
+<h2>Dataset</h2>
+<div class="card"><p><b>Pharmaceutical Drugs and Vitamins Synthetic Images</b> (Kaggle, CC BY-SA 3.0): about 10,000 images across 10 classes of over-the-counter drugs and supplements. We used a balanced subset split 70/15/15 into train, validation and test sets.</p></div>
+<figure><img src="figures/sample_images.png" alt="One sample image per class"><figcaption>One example per class.</figcaption></figure>
+<figure><img src="figures/class_distribution.png" alt="Class distribution"><figcaption>Images per class used in this study (balanced).</figcaption></figure>
+</main>
+<footer>PillNet · [Your Name] · [Course Name], Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>

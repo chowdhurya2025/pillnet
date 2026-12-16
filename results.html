@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results & Takeaways · PillNet</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="wrap"><span class="brand">💊 PillNet</span>
+<a href="index.html" class="">Problem</a>
+<a href="approach.html" class="">Technical Approach</a>
+<a href="results.html" class="active">Results &amp; Takeaways</a></div></nav>
+<header class="hero"><div class="wrap"><h1>Results &amp; Takeaways</h1><p>Test-set performance across four controlled experiments.</p></div></header>
+<main class="wrap">
+<h2>Headline</h2>
+<div class="grid" id="stats"><div class="stat"><b>—</b><span>Loading results…</span></div></div>
+<h2>Results</h2>
+<table id="tbl"><tr><th>Experiment</th><th>Best val. acc.</th><th>Test acc.</th><th>Train time</th></tr></table>
+<h2>Visualizations</h2>
+<figure><img src="figures/training_curves.png" alt="Training curves"><figcaption>Accuracy and loss per epoch (solid = validation, dashed = training).</figcaption></figure>
+<figure><img src="figures/experiment_comparison.png" alt="Experiment comparison"><figcaption>Test accuracy by experiment.</figcaption></figure>
+<figure><img src="figures/confusion_matrix.png" alt="Confusion matrix"><figcaption>Confusion matrix of the best model on the test set.</figcaption></figure>
+<figure><img src="figures/sample_predictions.png" alt="Sample predictions"><figcaption>Test predictions; red titles are errors.</figcaption></figure>
+<figure><img src="figures/conv1_filters.png" alt="Conv1 filters"><figcaption>The 64 learned first-layer filters: edge and color detectors.</figcaption></figure>
+<h2>Takeaways</h2>
+<div class="card"><ul>
+<li><b>AlexNet can recognize drugs from images.</b> [Edit: baseline reached __% test accuracy on 10 classes.]</li>
+<li><b>Augmentation:</b> [Edit: removing it widened / didn't change the train–validation gap.]</li>
+<li><b>Learning rate:</b> [Edit: lr 1e-3 was unstable / slower / faster than 1e-4.]</li>
+<li><b>Transfer learning:</b> [Edit: ImageNet pretraining gave the best result (__%) and converged in fewer epochs.]</li>
+<li><b>Errors</b> concentrated on visually similar pairs: [Edit: __ vs __].</li></ul></div>
+<h2>Limitations &amp; future work</h2>
+<div class="card"><p>The images are synthetic; real photos (varied lighting, blister packs, occlusion) will be harder. Next steps: evaluate on real pill photos such as the NIH C3PI collection, add more classes, compare with modern CNNs (ResNet, EfficientNet), and build a mobile verification app.</p></div>
+<h2>References</h2><p class="muted">Krizhevsky, Sutskever &amp; Hinton (2012). ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS.<br>Kaggle: vencerlanz09/pharmaceutical-drugs-and-vitamins-synthetic-images (CC BY-SA 3.0).</p>
+</main>
+<script>
+fetch('figures/results.json').then(r=>r.json()).then(R=>{
+  const rows=Object.values(R), pct=x=>(100*x).toFixed(1)+'%';
+  const best=rows.reduce((a,b)=>b.test_acc>a.test_acc?b:a), base=rows[0];
+  document.getElementById('stats').innerHTML=
+   `<div class="stat"><b>${pct(best.test_acc)}</b><span>Best test accuracy (${best.name.split(':')[0]})</span></div>
+    <div class="stat"><b>${pct(base.test_acc)}</b><span>AlexNet from scratch</span></div>
+    <div class="stat"><b>${rows.length}</b><span>Controlled experiments</span></div>`;
+  const t=document.getElementById('tbl');
+  rows.forEach(r=>t.insertAdjacentHTML('beforeend',`<tr><td>${r.name}</td><td>${pct(r.best_val)}</td><td><b>${pct(r.test_acc)}</b></td><td>${Math.round(r.time)} s</td></tr>`));
+}).catch(()=>{document.getElementById('stats').innerHTML='<div class="stat"><b>—</b><span>Add figures/results.json from the notebook</span></div>'});
+</script>
+<footer>PillNet · [Your Name] · [Course Name], Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>
