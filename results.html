@@ -18,11 +18,11 @@
 <figure><img src="figures/conv1_filters.png" alt="Conv1 filters"><figcaption>The 64 learned first-layer filters: edge and color detectors.</figcaption></figure>
 <h2>Takeaways</h2>
 <div class="card"><ul>
-<li><b>AlexNet can recognize drugs from images.</b> [Edit: baseline reached __% test accuracy on 10 classes.]</li>
-<li><b>Augmentation:</b> [Edit: removing it widened / didn't change the train–validation gap.]</li>
-<li><b>Learning rate:</b> [Edit: lr 1e-3 was unstable / slower / faster than 1e-4.]</li>
-<li><b>Transfer learning:</b> [Edit: ImageNet pretraining gave the best result (__%) and converged in fewer epochs.]</li>
-<li><b>Errors</b> concentrated on visually similar pairs: [Edit: __ vs __].</li></ul></div>
+<li><b>AlexNet can recognize drugs from images.</b> Trained from scratch for 10 epochs, the baseline reached 62.4% test accuracy on 10 classes (random guessing is 10%), and its accuracy was still climbing, so more epochs would help.</li>
+<li><b>Augmentation:</b> without it, test accuracy was about the same (62.7%), but the model began to overfit: 65.9% training vs. 59.9% validation accuracy, compared with no gap (60.4% vs. 60.9%) with augmentation.</li>
+<li><b>Learning rate:</b> raising it from 1e-4 to 1e-3 lowered test accuracy to 57.7%. Learning stalled at chance level (9%) in the first epoch, so AlexNet is sensitive to the learning rate.</li>
+<li><b>Transfer learning:</b> starting from ImageNet-pretrained weights gave the best result by far, 96.1% test accuracy (macro F1 0.961). It hit 90.9% validation accuracy after just one epoch, because edges, colors and textures learned from ImageNet transfer to pills.</li>
+<li><b>Errors</b> concentrated on visually similar cold and flu medicines: Bioflu was mistaken for Neozep 6 times, and Neozep for Bioflu or Biogesic 3 times each. Neozep (F1 0.917) and Bioflu (F1 0.932) were the hardest classes.</li></ul></div>
 <h2>Limitations &amp; future work</h2>
 <div class="card"><p>The images are synthetic; real photos (varied lighting, blister packs, occlusion) will be harder. Next steps: evaluate on real pill photos such as the NIH C3PI collection, add more classes, compare with modern CNNs (ResNet, EfficientNet), and build a mobile verification app.</p></div>
 <h2>References</h2><p class="muted">Krizhevsky, Sutskever &amp; Hinton (2012). ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS.<br>Kaggle: vencerlanz09/pharmaceutical-drugs-and-vitamins-synthetic-images (CC BY-SA 3.0).</p>
@@ -39,4 +39,4 @@ fetch('figures/results.json').then(r=>r.json()).then(R=>{
   rows.forEach(r=>t.insertAdjacentHTML('beforeend',`<tr><td>${r.name}</td><td>${pct(r.best_val)}</td><td><b>${pct(r.test_acc)}</b></td><td>${Math.round(r.time)} s</td></tr>`));
 }).catch(()=>{document.getElementById('stats').innerHTML='<div class="stat"><b>—</b><span>Add figures/results.json from the notebook</span></div>'});
 </script>
-<footer>PillNet · [Your Name] · [Course Name], Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>
+<footer>PillNet · Anifa Chowdhury · Mathematics for Data Science, Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>
