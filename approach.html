@@ -8,7 +8,7 @@
 <main class="wrap">
 <h2>Pipeline</h2>
 <div class="card"><ol>
-<li><b>Load</b> the dataset with <code>kagglehub</code>; keep a balanced subset per class.</li>
+<li><b>Load</b> the dataset from Google Drive; keep a balanced subset of 600 images per class.</li>
 <li><b>Split</b> stratified 70 / 15 / 15 (train / validation / test).</li>
 <li><b>Preprocess:</b> resize to 240×240, crop to AlexNet's 224×224 input, normalize with ImageNet mean/std.</li>
 <li><b>Augment</b> (train only): horizontal flips, ±15° rotation, color jitter, random crops.</li>
@@ -29,13 +29,17 @@
 <h2>Training setup</h2>
 <div class="card"><table><tr><th>Setting</th><th>Value</th></tr>
 <tr><td>Loss</td><td>Cross-entropy</td></tr><tr><td>Optimizer</td><td>Adam, lr 1e-4, weight decay 5e-4</td></tr>
-<tr><td>Schedule</td><td>Cosine annealing</td></tr><tr><td>Batch size / epochs</td><td>64 / 10</td></tr>
+<tr><td>Schedule</td><td>Cosine annealing</td></tr><tr><td>Batch size / epochs</td><td>64 (16 in experiment E) / 10</td></tr>
 <tr><td>Hardware</td><td>Google Colab, NVIDIA T4</td></tr></table></div>
 <h2>Experiments</h2>
-<table><tr><th>Exp</th><th>Change vs. baseline</th><th>Question</th></tr>
-<tr><td>A</td><td>Baseline: from scratch, augmentation, lr 1e-4</td><td>Can AlexNet learn pills from scratch?</td></tr>
-<tr><td>B</td><td>No augmentation</td><td>Does augmentation reduce overfitting?</td></tr>
-<tr><td>C</td><td>Learning rate 1e-3</td><td>How sensitive is training to the learning rate?</td></tr>
-<tr><td>D</td><td>ImageNet-pretrained weights (transfer learning)</td><td>Does prior visual knowledge help?</td></tr></table>
+<p class="muted">Baseline A: AlexNet from scratch, learning rate 1e-4, batch size 64, with augmentation. Each experiment changes one factor. All runs are logged to Weights &amp; Biases.</p>
+<table><tr><th>Exp</th><th>Change vs. baseline</th><th>Comparison</th></tr>
+<tr><td>A</td><td>Baseline</td><td>reference</td></tr>
+<tr><td>B</td><td>No augmentation</td><td>Augmentation (A vs B)</td></tr>
+<tr><td>C</td><td>Learning rate 1e-3</td><td>Learning rate (A vs C)</td></tr>
+<tr><td>E</td><td>Batch size 16</td><td>Batch size (A vs E)</td></tr>
+<tr><td>F</td><td>ResNet18 from scratch</td><td>Architecture (A vs F)</td></tr>
+<tr><td>D</td><td>AlexNet, ImageNet-pretrained</td><td>Transfer learning (A vs D)</td></tr>
+<tr><td>G</td><td>ResNet18, ImageNet-pretrained</td><td>Architecture, pretrained (D vs G)</td></tr></table>
 </main>
 <footer>PillNet · Anifa Chowdhury · Mathematics for Data Science, Fall 2026 · <a href="https://colab.research.google.com/">Colab notebook</a></footer></body></html>
